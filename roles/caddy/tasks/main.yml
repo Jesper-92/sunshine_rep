@@ -1,0 +1,15 @@
+---
+- name: Asenna caddy
+  apt:
+    name: caddy
+    state: present
+    update_cache: yes
+
+- name: Kopioi Caddyfile
+  copy:
+    src: Caddyfile
+    dest: /etc/caddy/Caddyfile
+    owner: antero
+    group: antero
+    mode: '0644'
+  notify: Restart caddy

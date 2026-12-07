@@ -1,0 +1,12 @@
+---
+- name: Asenna Nginx
+  apt:
+    name: nginx
+    state: present
+    update_cache: yes
+
+- name: Käynnistä nginx
+  service:
+    name: nginx
+    state: started
+    enabled: true

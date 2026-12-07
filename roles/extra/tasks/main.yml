@@ -1,0 +1,5 @@
+- name: Varmista että cron on käynnissä
+  service:
+    name: cron
+    state: started
+    enabled: true

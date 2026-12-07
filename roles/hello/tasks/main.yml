@@ -1,0 +1,3 @@
+- copy:
+    dest: /home/antero/moi
+    content: "Testaa testaa\n"

@@ -1,0 +1,9 @@
+---
+- name: Asenna tree ja htop
+  apt:
+      name:
+        - tree
+        - htop
+      state: present
+      update_cache: yes
+  become: true

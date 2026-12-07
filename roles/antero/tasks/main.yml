@@ -1,0 +1,24 @@
+- group:
+    name: "sudoless"
+    state: present
+- user:
+    name: "antero"
+    state: present
+    groups: ["sudoless", "sudo", "adm"]
+- authorized_key:
+    user: "antero"
+    key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF7gEsnqu/C/cN+FpKgx5aEElxxcWVn09CVRtJeD5TGw ==jesper@tunari.eu"
+- copy:
+    dest: "/etc/sudoers.d/sudoless"
+    content: "%sudoless ALL = (ALL) NOPASSWD: ALL\n"
+    owner: "root"
+    group: "root"
+    mode: "0644"
+- copy:
+    dest: /home/antero/info.txt
+    content: |
+      Tämä on testi
+      Tiedoston loi Ansible
+    owner: antero
+    group: antero
+    mode: "0640"
