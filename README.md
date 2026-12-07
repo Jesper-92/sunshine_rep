@@ -1,2 +1,2 @@
 # sunshine_rep
-Throwaway repo
+Sunshine testing repo
